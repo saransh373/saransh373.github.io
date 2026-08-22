@@ -64,11 +64,58 @@
 
     $('#year').textContent = String(new Date().getFullYear());
 
-    // Keep meta description in sync with the tagline.
-    const desc = $('meta[name="description"]');
-    if (desc && profile.tagline) desc.setAttribute('content', `${profile.name} — ${profile.tagline}`);
-
     if (contact && !contact.heading) $('.contact__title').remove();
+  }
+
+  /* ---------------- head: canonical, social tags, structured data ---------------- */
+
+  function applyMeta() {
+    const { profile, site } = DATA;
+    const base = (site && site.url) || '';
+    const absolute = (path) =>
+      !path ? '' : /^https?:/i.test(path) ? path : base.replace(/\/+$/, '/') + path.replace(/^\/+/, '');
+
+    const title = `${profile.name} — ${profile.role}`;
+    const description = profile.tagline || '';
+
+    const setMeta = (selector, value) => {
+      const el = $(selector);
+      if (el && value) el.setAttribute('content', value);
+    };
+
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[name="author"]', profile.name);
+
+    if (base) {
+      const canonical = $('link[rel="canonical"]');
+      if (canonical) canonical.href = base;
+      setMeta('meta[property="og:url"]', base);
+      setMeta('meta[property="og:image"]', absolute(site.ogImage));
+    }
+
+    // Person schema — helps search engines connect the site to your profiles.
+    const ld = $('#ld-person');
+    if (!ld) return;
+
+    ld.textContent = JSON.stringify(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: profile.name,
+        jobTitle: profile.role,
+        description: description,
+        email: profile.email ? `mailto:${profile.email}` : undefined,
+        url: base || undefined,
+        image: base ? absolute(DATA.site.ogImage) : undefined,
+        address: profile.location ? { '@type': 'PostalAddress', name: profile.location } : undefined,
+        knowsAbout: list(DATA.skills).flatMap((g) => list(g.items)),
+        sameAs: list(DATA.socials).map((s) => s.url).filter(Boolean),
+      },
+      null,
+      2
+    );
   }
 
   /* ---------------- sections ---------------- */
@@ -150,9 +197,14 @@
       )
       .join('');
 
+    const thumb = project.image
+      ? `<img class="card__thumb" src="${escapeHtml(project.image)}" alt="" loading="lazy" decoding="async">`
+      : '';
+
     return `
       <article class="card reveal${project.featured ? ' is-featured' : ''}"
                data-tags="${escapeHtml(list(project.tags).join('|'))}">
+        ${thumb}
         <div class="card__top">
           <h3 class="card__title">${escapeHtml(project.title)}</h3>
           ${project.featured ? '<span class="card__badge">Featured</span>' : ''}
@@ -258,13 +310,89 @@
   /* ---------------- behaviour ---------------- */
 
   function initTheme() {
+    const meta = $('meta[name="theme-color"]');
+
+    // Keeps the mobile browser chrome matching the page.
+    const syncThemeColor = () => {
+      if (!meta) return;
+      meta.setAttribute('content', document.documentElement.dataset.theme === 'dark' ? '#0b0e14' : '#ffffff');
+    };
+
+    syncThemeColor();
+
     $('#theme-toggle').addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
+      syncThemeColor();
       try {
         localStorage.setItem('theme', next);
       } catch (e) {
         /* private mode — the choice just won't persist */
+      }
+    });
+  }
+
+  function initMobileNav() {
+    const burger = $('#nav-burger');
+    const menu = $('#nav-menu');
+    if (!burger || !menu) return;
+
+    const setOpen = (open) => {
+      menu.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+
+    burger.addEventListener('click', () => {
+      setOpen(burger.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Tapping a link navigates, so close behind it.
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      if (burger.getAttribute('aria-expanded') !== 'true') return;
+      setOpen(false);
+      burger.focus();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (burger.getAttribute('aria-expanded') !== 'true') return;
+      if (event.target.closest('#nav-menu') || event.target.closest('#nav-burger')) return;
+      setOpen(false);
+    });
+
+    // Widening past the breakpoint shows the links inline again — drop the panel state.
+    const wide = window.matchMedia('(min-width: 901px)');
+    const onChange = (event) => { if (event.matches) setOpen(false); };
+    if (typeof wide.addEventListener === 'function') wide.addEventListener('change', onChange);
+    else if (typeof wide.addListener === 'function') wide.addListener(onChange); // older Safari
+  }
+
+  function initCopyEmail() {
+    const button = $('#copy-email');
+    const email = DATA.profile.email;
+    if (!button) return;
+    if (!email || !navigator.clipboard) return button.remove();
+
+    const label = $('.copy-label', button);
+    let timer = null;
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        button.classList.add('is-copied');
+        if (label) label.textContent = 'Copied';
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          button.classList.remove('is-copied');
+          if (label) label.textContent = 'Copy';
+        }, 2000);
+      } catch (e) {
+        if (label) label.textContent = 'Press Ctrl+C';
       }
     });
   }
@@ -330,6 +458,7 @@
   /* ---------------- go ---------------- */
 
   applyBindings();
+  applyMeta();
   renderSocials();
   renderStats();
   renderAbout();
@@ -339,5 +468,7 @@
   renderWriting();
   initTheme();
   initNav();
+  initMobileNav();
+  initCopyEmail();
   initReveal();
 })();

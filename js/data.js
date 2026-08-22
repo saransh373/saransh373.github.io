@@ -7,6 +7,17 @@
 
 const DATA = {
 
+  /* ---------- Site-level settings ----------
+     url  → your live address. Used for the canonical link, the social-preview
+            tags and sitemap.xml. Keep the trailing slash.
+            User site:    https://saransshh.github.io/
+            Project site: https://saransshh.github.io/portfolio/
+     ogImage → path to the 1200x630 social preview card.                      */
+  site: {
+    url: 'https://saransshh.github.io/',
+    ogImage: 'assets/og.png',
+  },
+
   /* ---------- Who you are ---------- */
   profile: {
     name: 'Your Name',

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+  Template for the 1200x630 social preview card (assets/og.png).
+  Edit the text below, then regenerate the PNG — see README "Social preview image".
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social preview card</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 84px 90px;
+    background: #0b0e14;
+    background-image:
+      radial-gradient(ellipse 900px 520px at 12% -10%, rgba(56, 189, 248, 0.20), transparent 70%),
+      linear-gradient(160deg, #0b0e14 40%, #111a28 100%);
+    color: #e6ecf7;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+  }
+  .mark {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.13);
+    border-radius: 12px;
+    padding: 6px 16px;
+    align-self: flex-start;
+    margin-bottom: 40px;
+  }
+  h1 { font-size: 92px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; }
+  .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    color: #38bdf8;
+    margin-top: 22px;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    font-size: 27px;
+    color: #9aa7bf;
+    margin-top: 30px;
+    max-width: 30ch;
+    line-height: 1.45;
+  }
+  .foot {
+    position: absolute;
+    left: 90px;
+    bottom: 62px;
+    display: flex;
+    gap: 26px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: #6c7a94;
+  }
+  .rule {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 10px;
+    height: 630px;
+    background: linear-gradient(180deg, #38bdf8, rgba(56, 189, 248, 0.05));
+  }
+</style>
+</head>
+<body>
+  <div class="rule"></div>
+  <span class="mark">{}</span>
+  <h1>Your Name</h1>
+  <p class="role">Machine Learning Engineer</p>
+  <p class="tagline">Models that survive contact with production data.</p>
+  <div class="foot">
+    <span>saransshh.github.io</span>
+    <span>github.com/saransshh</span>
+  </div>
+</body>
+</html>

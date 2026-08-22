@@ -8,11 +8,21 @@ portfolio/
 ├── index.html        structure only (you rarely touch this)
 ├── 404.html          styled not-found page
 ├── .nojekyll         tells GitHub Pages to skip Jekyll processing
+├── robots.txt        allows crawling, points at the sitemap
+├── sitemap.xml       one entry; update the URL if you rename the repo
 ├── css/style.css     all styling, light + dark themes via CSS variables
 ├── js/data.js        ← ALL YOUR CONTENT LIVES HERE
 ├── js/main.js        renders the page from data.js
-└── assets/           put resume.pdf, images, favicon here
+└── assets/
+    ├── og.html       editable template for the social preview card
+    ├── og.png        generated 1200x630 preview image
+    └── resume.pdf    ← add this yourself
 ```
+
+What the site does out of the box: light/dark theme with a toggle that remembers the choice,
+a collapsing mobile menu, tag filtering on the project grid, scroll-spy nav highlighting,
+scroll-reveal animations, copy-to-clipboard on the contact email, `Person` structured data for
+search engines, and a print stylesheet.
 
 ## 1. Fill in your content
 
@@ -21,6 +31,9 @@ page: name, role, about text, skills, projects, experience, education, writing a
 
 Notes:
 
+- **Set `site.url` first.** It drives the canonical link, the social-preview tags and the
+  `Person` structured data. Use `https://saransshh.github.io/` for a user site, or
+  `https://saransshh.github.io/portfolio/` for a project site. Keep the trailing slash.
 - **Any section with an empty array hides itself.** Set `writing: []` and the Writing section
   disappears; the same holds for `education`, `stats`, `socials` and `experience`.
 - **Project `metrics` are what make an ML portfolio credible.** Prefer `0.87 ROC AUC` and
@@ -31,6 +44,8 @@ Notes:
   automatically, so keep the spelling consistent across projects.
 - **`links`** accepts any subset of `repo`, `demo`, `notebook`, `paper`, `post`.
   For notebooks, an `nbviewer.org` URL renders far better than a raw GitHub link.
+- **`image`** is optional per project — add `image: 'assets/projects/churn.png'` and the card
+  grows a 16:9 screenshot at the top. Cards without it simply have no image, so you can mix.
 - In `about` and job `points`, `**double asterisks**` render as bold.
 - Drop your résumé at `assets/resume.pdf`, or point `profile.resumeUrl` anywhere else.
   Set it to `''` to remove the button.
@@ -78,9 +93,21 @@ about a minute, and every later `git push` redeploys it.
 
 - **Custom domain** — add a `CNAME` file containing just `yourdomain.com`, then point a DNS
   `CNAME` record at `saransshh.github.io`. Enable *Enforce HTTPS* in Settings → Pages.
-- **Social preview image** — save a 1200×630 PNG as `assets/og.png` and add
-  `<meta property="og:image" content="https://saransshh.github.io/assets/og.png">`
-  to the `<head>` of `index.html`.
+- **Social preview image** — `assets/og.png` already exists and is wired up. To refresh it
+  after changing your name or role, edit the text in [assets/og.html](assets/og.html) and
+  re-render it with the Chrome you already have:
+
+  ```bash
+  "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu \
+    --hide-scrollbars --virtual-time-budget=8000 --window-size=1200,630 \
+    --screenshot="D:/GH/portfolio/assets/og.png" \
+    "file:///D:/GH/portfolio/assets/og.html"
+  ```
+
+  Previews are cached hard by LinkedIn and X — use their post-inspector / card-validator tools
+  to force a refresh after you change it.
+- **Rename check** — if you use a repo name other than `saransshh.github.io`, update the URL in
+  `sitemap.xml`, `robots.txt`, `site.url` in `data.js`, and the `href="/"` in `404.html`.
 - **Colors** — every color is a CSS variable at the top of [css/style.css](css/style.css).
   Change `--accent` in both the `:root` and `:root[data-theme='dark']` blocks and the whole
   site follows.
