@@ -24,8 +24,8 @@ const DATA = {
 
   /* ---------- Who you are ---------- */
   profile: {
-    name: 'Your Name',                  // ← start here
-    shortName: 'Your Name',             // shown in the sticky nav
+    name: 'Saransh Sharma',
+    shortName: 'Saransh',               // shown in the sticky nav
     role: 'Machine Learning Engineer',
     focus: 'applied ML',                // used in the code card
     location: 'City, Country',
