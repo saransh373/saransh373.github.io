@@ -32,8 +32,8 @@ page: name, role, about text, skills, projects, experience, education, writing a
 Notes:
 
 - **Set `site.url` first.** It drives the canonical link, the social-preview tags and the
-  `Person` structured data. Use `https://saransshh.github.io/` for a user site, or
-  `https://saransshh.github.io/portfolio/` for a project site. Keep the trailing slash.
+  `Person` structured data. Use `https://saransh373.github.io/` for a user site, or
+  `https://saransh373.github.io/portfolio/` for a project site. Keep the trailing slash.
 - **Any section with an empty array hides itself.** Set `writing: []` and the Writing section
   disappears; the same holds for `education`, `stats`, `socials` and `experience`.
 - **Project `metrics` are what make an ML portfolio credible.** Prefer `0.87 ROC AUC` and
@@ -66,8 +66,8 @@ Pick one of the two URL shapes:
 
 | Repo name              | Live URL                              |
 | ---------------------- | ------------------------------------- |
-| `saransshh.github.io` | `https://saransshh.github.io/`    |
-| `portfolio`            | `https://saransshh.github.io/portfolio/` |
+| `saransh373.github.io` | `https://saransh373.github.io/`    |
+| `portfolio`            | `https://saransh373.github.io/portfolio/` |
 
 The first is the "user site" and is the better choice for a personal portfolio.
 
@@ -78,7 +78,7 @@ git init
 git add -A
 git commit -m "Add portfolio site"
 git branch -M main
-git remote add origin https://github.com/saransshh/saransshh.github.io.git
+git remote add origin https://github.com/saransh373/saransh373.github.io.git
 git push -u origin main
 ```
 
@@ -92,7 +92,7 @@ about a minute, and every later `git push` redeploys it.
 ## 4. Optional polish
 
 - **Custom domain** — add a `CNAME` file containing just `yourdomain.com`, then point a DNS
-  `CNAME` record at `saransshh.github.io`. Enable *Enforce HTTPS* in Settings → Pages.
+  `CNAME` record at `saransh373.github.io`. Enable *Enforce HTTPS* in Settings → Pages.
 - **Social preview image** — `assets/og.png` already exists and is wired up. To refresh it
   after changing your name or role, edit the text in [assets/og.html](assets/og.html) and
   re-render it with the Chrome you already have:
@@ -106,7 +106,7 @@ about a minute, and every later `git push` redeploys it.
 
   Previews are cached hard by LinkedIn and X — use their post-inspector / card-validator tools
   to force a refresh after you change it.
-- **Rename check** — if you use a repo name other than `saransshh.github.io`, update the URL in
+- **Rename check** — if you use a repo name other than `saransh373.github.io`, update the URL in
   `sitemap.xml`, `robots.txt`, `site.url` in `data.js`, and the `href="/"` in `404.html`.
 - **Colors** — every color is a CSS variable at the top of [css/style.css](css/style.css).
   Change `--accent` in both the `:root` and `:root[data-theme='dark']` blocks and the whole
