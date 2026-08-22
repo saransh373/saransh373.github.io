@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name — Machine Learning Engineer</title>
+<meta name="description" content="Portfolio of Your Name — machine learning engineer working on applied ML, data pipelines, and model deployment.">
+<meta name="author" content="Your Name">
+
+<!-- Social preview. Replace the URL with your live site once deployed. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Name — Machine Learning Engineer">
+<meta property="og:description" content="Applied ML, data pipelines, and model deployment.">
+<meta property="og:url" content="https://saransshh.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1117'/><text y='70' x='50' font-size='56' font-family='monospace' fill='%2338bdf8' text-anchor='middle'>%7B%7D</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+  // Set the theme before first paint so there is no flash of the wrong colors.
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.dataset.theme = saved || (prefersLight ? 'light' : 'dark');
+    } catch (e) { /* private mode: keep the dark default */ }
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top">
+      <span class="nav__brand-mark">{}</span>
+      <span data-bind="profile.shortName">Your Name</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.6 8.6 0 1 1 9.6 4a7 7 0 0 0 10.4 10.4Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ───────────────────────── Hero ───────────────────────── -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-bind="profile.availability">Open to new roles</p>
+        <h1 class="hero__name" data-bind="profile.name">Your Name</h1>
+        <p class="hero__role" data-bind="profile.role">Machine Learning Engineer</p>
+        <p class="hero__tagline" data-bind="profile.tagline">
+          I build models that survive contact with production data.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects">View projects</a>
+          <a class="btn" id="resume-link" href="assets/resume.pdf">Résumé</a>
+        </div>
+
+        <ul class="socials" id="socials" aria-label="Profiles"></ul>
+      </div>
+
+      <aside class="hero__card" aria-label="At a glance">
+        <div class="hero__card-bar">
+          <span></span><span></span><span></span>
+          <p class="hero__card-title">whoami.py</p>
+        </div>
+        <pre class="hero__code"><code><span class="tok-k">from</span> <span class="tok-m">career</span> <span class="tok-k">import</span> Engineer
+
+me = Engineer(
+    name=<span class="tok-s">"<span data-bind="profile.name">Your Name</span>"</span>,
+    focus=<span class="tok-s">"<span data-bind="profile.focus">applied ML</span>"</span>,
+    stack=<span class="tok-s" id="code-stack">["PyTorch", "SQL"]</span>,
+    location=<span class="tok-s">"<span data-bind="profile.location">Earth</span>"</span>,
+)
+
+me.<span class="tok-f">ship</span>()  <span class="tok-c"># and measure it</span></code></pre>
+        <ul class="stats" id="stats"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── About ───────────────────────── -->
+  <section class="section" id="about">
+    <div class="wrap section__grid">
+      <div class="section__head">
+        <p class="section__num">01</p>
+        <h2 class="section__title">About</h2>
+      </div>
+      <div class="section__body prose" id="about-body"></div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── Skills ───────────────────────── -->
+  <section class="section" id="skills">
+    <div class="wrap section__grid">
+      <div class="section__head">
+        <p class="section__num">02</p>
+        <h2 class="section__title">Skills</h2>
+      </div>
+      <div class="section__body">
+        <div class="skills" id="skills-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── Projects ───────────────────────── -->
+  <section class="section" id="projects">
+    <div class="wrap section__grid">
+      <div class="section__head">
+        <p class="section__num">03</p>
+        <h2 class="section__title">Projects</h2>
+      </div>
+      <div class="section__body">
+        <div class="filters" id="filters" role="group" aria-label="Filter projects by tag"></div>
+        <div class="cards" id="project-grid"></div>
+        <p class="empty" id="projects-empty" hidden>No projects match that filter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── Experience ───────────────────────── -->
+  <section class="section" id="experience">
+    <div class="wrap section__grid">
+      <div class="section__head">
+        <p class="section__num">04</p>
+        <h2 class="section__title">Experience</h2>
+      </div>
+      <div class="section__body">
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Writing (auto-hidden when data.writing is empty) ───────────── -->
+  <section class="section" id="writing" hidden>
+    <div class="wrap section__grid">
+      <div class="section__head">
+        <p class="section__num">05</p>
+        <h2 class="section__title">Writing</h2>
+      </div>
+      <div class="section__body">
+        <ul class="writing" id="writing-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── Contact ───────────────────────── -->
+  <section class="section section--contact" id="contact">
+    <div class="wrap contact">
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="contact__title" data-bind="contact.heading">Let&rsquo;s talk about data.</h2>
+      <p class="contact__body" data-bind="contact.blurb">
+        Happy to talk about modelling problems, messy datasets, or an open role.
+      </p>
+      <a class="btn btn--primary btn--lg" id="contact-mail" href="mailto:you@example.com">
+        <span data-bind="profile.email">you@example.com</span>
+      </a>
+      <ul class="socials socials--center" id="socials-footer" aria-label="Profiles"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>&copy; <span id="year">2026</span> <span data-bind="profile.name">Your Name</span></p>
+    <p class="footer__note">Built with plain HTML, CSS and JavaScript.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
